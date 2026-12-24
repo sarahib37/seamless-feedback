@@ -2276,3 +2276,183 @@
     padding: 1.2rem;
   }
 }
+/* =========================================
+   SITE HEADER
+========================================= */
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  width: min(100% - 3rem, 1200px);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brand-name {
+  color: var(--foreground);
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.brand-subtitle {
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.75rem;
+}
+
+.site-nav-link {
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-nav-link:hover {
+  color: var(--primary);
+}
+
+.site-nav-login {
+  color: var(--primary);
+}
+
+.site-nav-button {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav-button:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--secondary);
+}
+
+.site-nav-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.site-nav-error {
+  margin: 0;
+  padding: 0.65rem 1.5rem;
+  background: #fbefdc;
+  color: #91621c;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Header responsive layout */
+
+@media (max-width: 600px) {
+  .site-header-inner {
+    width: calc(100% - 2rem);
+    min-height: 70px;
+    gap: 0.75rem;
+  }
+
+  .brand-wordmark {
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+
+  .site-nav {
+    gap: 0.75rem;
+  }
+
+  .site-nav-link {
+    font-size: 0.72rem;
+  }
+
+  .site-nav-button {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header-inner {
+    width: calc(100% - 1.25rem);
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.46rem;
+  }
+
+  .site-nav {
+    gap: 0.5rem;
+  }
+
+  .site-nav-link {
+    font-size: 0.66rem;
+  }
+}
