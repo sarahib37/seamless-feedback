@@ -116,48 +116,7 @@ export interface AdminFeedbackSearch {
    * Dashboard analytics
    */
   export async function getAdminOverview(): Promise<AdminOverview> {
-    const result = await apiRequest<{
-      summary: {
-        total_feedback: number;
-        average_rating: number;
-        average_recommendation: number;
-        would_return_percentage: number;
-        needs_attention: number;
-      };
-      categories: {
-        category: string;
-        average: number;
-      }[];
-      weekly_trends: {
-        week: string;
-        average: number;
-        count: number;
-      }[];
-    }>("/api/admin/feedback/analytics");
-  
-    return {
-      summary: {
-        total_feedback: result.summary.total_feedback,
-        average_overall_rating:
-          result.summary.average_rating,
-        average_recommendation_score:
-          result.summary.average_recommendation,
-        would_return_percent:
-          result.summary.would_return_percentage,
-        needs_attention_count:
-          result.summary.needs_attention,
-      },
-  
-      categories: result.categories.map((item) => ({
-        category: item.category,
-        average_rating: item.average,
-      })),
-  
-      trends: result.weekly_trends.map((item) => ({
-        week_start: item.week,
-        average_rating: item.average,
-      })),
-    };
+    return apiRequest<AdminOverview>("/api/admin/overview");
   }
   
   /**
