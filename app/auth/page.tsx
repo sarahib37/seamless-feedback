@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,64 +13,68 @@ import { auth } from "@/lib/firebase";
 
 export default function StaffSignIn() {
   const router = useRouter();
+
   const [pending, setPending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [accessPending, setAccessPending] = useState(false);
 
-  
-const handleGoogleSignIn = async () => {
-  setErrorMessage("");
-  setPending(true);
+  const handleGoogleSignIn = async () => {
+    setErrorMessage("");
+    setAccessPending(false);
+    setPending(true);
 
-  try {
-    const provider = new GoogleAuthProvider();
+    try {
+      const provider = new GoogleAuthProvider();
 
-    provider.setCustomParameters({
-      prompt: "select_account",
-    });
+      provider.setCustomParameters({
+        prompt: "select_account",
+      });
 
-    const credential = await signInWithPopup(auth, provider);
+      const credential = await signInWithPopup(auth, provider);
+      const idToken = await credential.user.getIdToken();
 
-    const idToken = await credential.user.getIdToken();
+      const response = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({ idToken }),
+      });
 
-    const response = await fetch("/api/auth/session", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "same-origin",
-      body: JSON.stringify({ idToken }),
-    });
+      const data = await response.json();
 
-    const data = await response.json();
+      if (!response.ok) {
+        if (data.code === "ACCESS_PENDING") {
+          setAccessPending(true);
+          await signOut(auth);
+          return;
+        }
 
-    if (!response.ok) {
-      throw new Error(
-        data.error || "You are not authorised to access the admin dashboard."
+        throw new Error(
+          data.error ||
+            "You are not authorised to access the admin dashboard."
+        );
+      }
+
+      router.replace("/admin");
+      router.refresh();
+    } catch (error) {
+      await signOut(auth).catch(() => {});
+
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Google sign-in could not be completed. Please try again."
       );
+    } finally {
+      setPending(false);
     }
-
-    router.replace("/admin");
-    router.refresh();
-  } catch (error) {
-    await signOut(auth).catch(() => {});
-
-    setErrorMessage(
-      error instanceof Error
-        ? error.message
-        : "Google sign-in could not be completed. Please try again."
-    );
-  } finally {
-    setPending(false);
-  }
-};
-
+  };
 
   return (
     <main className="auth-page">
-      <section
-        className="auth-card"
-        aria-labelledby="auth-title"
-      >
+      <section className="auth-card" aria-labelledby="auth-title">
         <div className="auth-icon" aria-hidden="true">
           S
         </div>
@@ -83,11 +88,25 @@ const handleGoogleSignIn = async () => {
         </h1>
 
         <p className="auth-description">
-          Sign in to review guest feedback and care for
-          every detail.
+          Sign in to review guest feedback and care for every detail.
         </p>
 
         <div className="auth-form">
+          {accessPending && (
+            <div className="access-pending-message" role="status">
+              <strong>Access request received</strong>
+              <p>
+                Your account has been registered successfully.
+                However, access to the management dashboard is
+                awaiting approval from your hotel administrator.
+              </p>
+              <p>
+                Please try signing in again after your access
+                has been approved.
+              </p>
+            </div>
+          )}
+
           {errorMessage && (
             <p className="form-alert" role="alert">
               {errorMessage}
@@ -124,9 +143,7 @@ const handleGoogleSignIn = async () => {
               />
             </svg>
 
-            {pending
-              ? "Signing in…"
-              : "Continue with Google"}
+            {pending ? "Signing in…" : "Continue with Google"}
           </button>
         </div>
 

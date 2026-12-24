@@ -2456,3 +2456,25 @@
     font-size: 0.66rem;
   }
 }
+
+.access-pending-message {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #e5d3ad;
+  border-radius: 0.7rem;
+  background: #fbf7ed;
+  color: #705522;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.access-pending-message strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.access-pending-message p {
+  margin: 0.4rem 0 0;
+}
